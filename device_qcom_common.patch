@@ -1,0 +1,65 @@
+From 1d4795393959f8e3684f2aa51ba9f0d4c1aaa308 Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:39 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+---
+ dlkm/qti-dlkm.mk                             |  2 +-
+ dlkm/qti-dlkm.mk.bak                         | 11 +++++++++++
+ sepolicy/generic/vendor/common/file_contexts |  6 +++---
+ 3 files changed, 15 insertions(+), 4 deletions(-)
+ create mode 100644 dlkm/qti-dlkm.mk.bak
+
+diff --git a/dlkm/qti-dlkm.mk b/dlkm/qti-dlkm.mk
+index 3af11f7..5c1bcab 100644
+--- a/dlkm/qti-dlkm.mk
++++ b/dlkm/qti-dlkm.mk
+@@ -3,7 +3,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ #
+ 
+-include $(QCOM_COMMON_PATH)/dlkm/kernel-platform.mk
++# include $(QCOM_COMMON_PATH)/dlkm/kernel-platform.mk
+ 
+ $(foreach vbdefs, $(sort $(wildcard vendor/qcom/defs/board-defs/vendor/*.mk)), \
+     $(call inherit-product, $(vbdefs)))
+diff --git a/dlkm/qti-dlkm.mk.bak b/dlkm/qti-dlkm.mk.bak
+new file mode 100644
+index 0000000..3af11f7
+--- /dev/null
++++ b/dlkm/qti-dlkm.mk.bak
+@@ -0,0 +1,11 @@
++#
++# SPDX-FileCopyrightText: Paranoid Android
++# SPDX-License-Identifier: Apache-2.0
++#
++
++include $(QCOM_COMMON_PATH)/dlkm/kernel-platform.mk
++
++$(foreach vbdefs, $(sort $(wildcard vendor/qcom/defs/board-defs/vendor/*.mk)), \
++    $(call inherit-product, $(vbdefs)))
++$(foreach vpdefs, $(sort $(wildcard vendor/qcom/defs/product-defs/vendor/*.mk)), \
++    $(call inherit-product, $(vpdefs)))
+diff --git a/sepolicy/generic/vendor/common/file_contexts b/sepolicy/generic/vendor/common/file_contexts
+index 1cb6492..be5c784 100644
+--- a/sepolicy/generic/vendor/common/file_contexts
++++ b/sepolicy/generic/vendor/common/file_contexts
+@@ -55,12 +55,12 @@
+ /sys/fs/ext4/dm-[0-10]+/lifetime_write_kbytes                        u:object_r:vendor_sysfs_fs_ext4:s0
+ /sys/fs/ext4/sde[0-11]+/lifetime_write_kbytes                        u:object_r:vendor_sysfs_fs_ext4:s0
+ 
+-/dev/socket/netmgr(/.*)?                        u:object_r:vendor_nicmd_socket:s0
++# /dev/socket/netmgr(/.*)?                        u:object_r:vendor_nicmd_socket:s0
+ /dev/socket/qnicornd(/.*)?                      u:object_r:vendor_nicmd_socket:s0
+ /vendor/bin/netmgrd             u:object_r:vendor_nicmd_exec:s0
+ /vendor/bin/qnicornd            u:object_r:vendor_nicmd_exec:s0
+-/data/vendor/netmgr(/.*)?              u:object_r:vendor_nicm_data_file:s0
+-/data/vendor/netmgr/recovery(/.*)?     u:object_r:vendor_nicm_data_file:s0
++# /data/vendor/netmgr(/.*)?              u:object_r:vendor_nicm_data_file:s0
++# /data/vendor/netmgr/recovery(/.*)?     u:object_r:vendor_nicm_data_file:s0
+ /data/vendor/qnicornd(/.*)?            u:object_r:vendor_nicm_data_file:s0
+ 
+ # Raw HID Device
+-- 
+2.43.0
+

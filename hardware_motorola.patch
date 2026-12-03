@@ -1,0 +1,120 @@
+From 9595f3b7d8de516e03d23f9c3092f843163b2902 Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:40 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+---
+ overlay/Android.bp                            |  1 -
+ overlay/Android.bp.bak                        | 19 +++++++++++++++++++
+ sepolicy/qti/public/attributes                |  4 ++--
+ sepolicy/qti/public/attributes.bak            |  2 ++
+ sepolicy/qti/vendor/file_contexts             | 10 +++++-----
+ ... => hal_lineage_powershare_default.te.bak} |  0
+ ...lt.te => hal_lineage_touch_default.te.bak} |  0
+ 7 files changed, 28 insertions(+), 8 deletions(-)
+ create mode 100644 overlay/Android.bp.bak
+ create mode 100644 sepolicy/qti/public/attributes.bak
+ rename sepolicy/qti/vendor/{hal_lineage_powershare_default.te => hal_lineage_powershare_default.te.bak} (100%)
+ rename sepolicy/qti/vendor/{hal_lineage_touch_default.te => hal_lineage_touch_default.te.bak} (100%)
+
+diff --git a/overlay/Android.bp b/overlay/Android.bp
+index 81c890a..fe38093 100644
+--- a/overlay/Android.bp
++++ b/overlay/Android.bp
+@@ -13,7 +13,6 @@ phony {
+ phony {
+     name: "MotoEuicc",
+     required: [
+-        "EuiccPolicy",
+         "EuiccPolicyMoto",
+     ]
+ }
+diff --git a/overlay/Android.bp.bak b/overlay/Android.bp.bak
+new file mode 100644
+index 0000000..81c890a
+--- /dev/null
++++ b/overlay/Android.bp.bak
+@@ -0,0 +1,19 @@
++//
++// SPDX-FileCopyrightText: The LineageOS Project
++// SPDX-License-Identifier: Apache-2.0
++//
++
++phony {
++    name: "MotoCommonOverlay",
++    required: [
++        "FrameworksResMotoCommon",
++    ]
++}
++
++phony {
++    name: "MotoEuicc",
++    required: [
++        "EuiccPolicy",
++        "EuiccPolicyMoto",
++    ]
++}
+diff --git a/sepolicy/qti/public/attributes b/sepolicy/qti/public/attributes
+index 7425200..a08851c 100644
+--- a/sepolicy/qti/public/attributes
++++ b/sepolicy/qti/public/attributes
+@@ -1,2 +1,2 @@
+-hal_attribute_lineage(cameradesktop)
+-hal_attribute_lineage(ifaa)
++hal_attribute(cameradesktop)
++hal_attribute(ifaa)
+diff --git a/sepolicy/qti/public/attributes.bak b/sepolicy/qti/public/attributes.bak
+new file mode 100644
+index 0000000..7425200
+--- /dev/null
++++ b/sepolicy/qti/public/attributes.bak
+@@ -0,0 +1,2 @@
++hal_attribute_lineage(cameradesktop)
++hal_attribute_lineage(ifaa)
+diff --git a/sepolicy/qti/vendor/file_contexts b/sepolicy/qti/vendor/file_contexts
+index 7b9c0f7..ed0bae5 100644
+--- a/sepolicy/qti/vendor/file_contexts
++++ b/sepolicy/qti/vendor/file_contexts
+@@ -24,18 +24,18 @@
+ 
+ # EMMC/UFS devices
+ /dev/block/platform/soc/1d84000\.ufshc/by-name/hw             u:object_r:vendor_hw_block_device:s0
+-/dev/block/platform/soc/1d84000\.ufshc/by-name/prodpersist    u:object_r:vendor_prodpersist_block_device:s0
++# /dev/block/platform/soc/1d84000\.ufshc/by-name/prodpersist    u:object_r:vendor_prodpersist_block_device:s0
+ /dev/block/platform/soc/1d84000\.ufshc/by-name/utags          u:object_r:vendor_utags_block_device:s0
+ /dev/block/platform/soc/1d84000\.ufshc/by-name/utagsBackup    u:object_r:vendor_utags_block_device:s0
+ /dev/block/platform/soc/4744000\.sdhci/by-name/hw             u:object_r:vendor_hw_block_device:s0
+-/dev/block/platform/soc/4744000\.sdhci/by-name/prodpersist    u:object_r:vendor_prodpersist_block_device:s0
++# /dev/block/platform/soc/4744000\.sdhci/by-name/prodpersist    u:object_r:vendor_prodpersist_block_device:s0
+ /dev/block/platform/soc/4744000\.sdhci/by-name/utags          u:object_r:vendor_utags_block_device:s0
+ /dev/block/platform/soc/4744000\.sdhci/by-name/utagsBackup    u:object_r:vendor_utags_block_device:s0
+ /dev/block/platform/soc/4804000\.ufshc/by-name/hw             u:object_r:vendor_hw_block_device:s0
+-/dev/block/platform/soc/4804000\.ufshc/by-name/prodpersist    u:object_r:vendor_prodpersist_block_device:s0
++# /dev/block/platform/soc/4804000\.ufshc/by-name/prodpersist    u:object_r:vendor_prodpersist_block_device:s0
+ /dev/block/platform/soc/4804000\.ufshc/by-name/utags          u:object_r:vendor_utags_block_device:s0
+ /dev/block/platform/soc/4804000\.ufshc/by-name/utagsBackup    u:object_r:vendor_utags_block_device:s0
+-/dev/block/platform/soc/c0c4000\.sdhci/by-name/persist2       u:object_r:persist_block_device:s0
++# /dev/block/platform/soc/c0c4000\.sdhci/by-name/persist2       u:object_r:persist_block_device:s0
+ 
+ # Partition mountpoints
+ /fsg                   u:object_r:fsg_file:s0
+@@ -122,7 +122,7 @@
+ /dev/mmi_sys_temp    u:object_r:vendor_thermal_device:s0
+ 
+ # Touch HAL
+-/vendor/bin/hw/vendor\.lineage\.touch-service\.motorola    u:object_r:hal_lineage_touch_default_exec:s0
++# /vendor/bin/hw/vendor\.lineage\.touch-service\.motorola    u:object_r:hal_lineage_touch_default_exec:s0
+ 
+ # Touchscreen
+ /sys/devices/platform/soc/a94000\.i2c/i2c-2/2-0049/double_click    u:object_r:vendor_sysfs_touchpanel:s0
+diff --git a/sepolicy/qti/vendor/hal_lineage_powershare_default.te b/sepolicy/qti/vendor/hal_lineage_powershare_default.te.bak
+similarity index 100%
+rename from sepolicy/qti/vendor/hal_lineage_powershare_default.te
+rename to sepolicy/qti/vendor/hal_lineage_powershare_default.te.bak
+diff --git a/sepolicy/qti/vendor/hal_lineage_touch_default.te b/sepolicy/qti/vendor/hal_lineage_touch_default.te.bak
+similarity index 100%
+rename from sepolicy/qti/vendor/hal_lineage_touch_default.te
+rename to sepolicy/qti/vendor/hal_lineage_touch_default.te.bak
+-- 
+2.43.0
+

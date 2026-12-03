@@ -1,0 +1,172 @@
+From aab1530fdb091c926e8201e4474076548b3352cf Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:40 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+Change-Id: I8c08e845d9b606bd35baf5ea3192e120a6793b26
+---
+ softap/sdk/Android.mk     | 65 ---------------------------------
+ softap/sdk/Android.mk.bak | 75 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 75 insertions(+), 65 deletions(-)
+ create mode 100755 softap/sdk/Android.mk.bak
+
+diff --git a/softap/sdk/Android.mk b/softap/sdk/Android.mk
+index 58e0f8b..c571fb4 100755
+--- a/softap/sdk/Android.mk
++++ b/softap/sdk/Android.mk
+@@ -2,71 +2,6 @@
+ 
+ LOCAL_PATH := $(call my-dir)
+ 
+-include $(CLEAR_VARS)
+-
+-LOCAL_C_INCLUDES := $(TOP)/hardware/libhardware_legacy/wifi $(TOP)/external/libnl/include $(TOP)/external/wpa_supplicant_8/wpa_supplicant/src/drivers
+-
+-LOCAL_MODULE:= libqsap_sdk
+-
+-LOCAL_MODULE_TAGS := optional
+-
+-LOCAL_VENDOR_MODULE := true
+-
+-LOCAL_CFLAGS += -DSDK_VERSION=\"0.0.1.0\"
+-
+-LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/qsap_api.h \
+-                               $(LOCAL_PATH)/qsap.h
+-
+-ifdef WIFI_DRIVER_MODULE_PATH
+-LOCAL_CFLAGS += -DWIFI_DRIVER_MODULE_PATH=\"$(WIFI_DRIVER_MODULE_PATH)\"
+-endif
+-
+-ifdef WIFI_DRIVER_MODULE_ARG
+-LOCAL_CFLAGS += -DWIFI_DRIVER_MODULE_ARG=\"$(WIFI_DRIVER_MODULE_ARG)\"
+-endif
+-
+-ifdef WIFI_DRIVER_MODULE_NAME
+-LOCAL_CFLAGS += -DWIFI_DRIVER_MODULE_NAME=\"$(WIFI_DRIVER_MODULE_NAME)\"
+-endif
+-
+-ifdef WIFI_SDIO_IF_DRIVER_MODULE_PATH
+-LOCAL_CFLAGS += -DWIFI_SDIO_IF_DRIVER_MODULE_PATH=\"$(WIFI_SDIO_IF_DRIVER_MODULE_PATH)\"
+-endif
+-
+-ifdef WIFI_SDIO_IF_DRIVER_MODULE_NAME
+-LOCAL_CFLAGS += -DWIFI_SDIO_IF_DRIVER_MODULE_NAME=\"$(WIFI_SDIO_IF_DRIVER_MODULE_NAME)\"
+-endif
+-
+-ifdef WIFI_CFG80211_DRIVER_MODULE_PATH
+-LOCAL_CFLAGS += -DWIFI_CFG80211_DRIVER_MODULE_PATH=\"$(WIFI_CFG80211_DRIVER_MODULE_PATH)\"
+-endif
+-
+-ifdef WIFI_CFG80211_DRIVER_MODULE_ARG
+-LOCAL_CFLAGS += -DWIFI_CFG80211_DRIVER_MODULE_ARG=\"$(WIFI_CFG80211_DRIVER_MODULE_ARG)\"
+-endif
+-
+-ifdef WIFI_CFG80211_DRIVER_MODULE_NAME
+-LOCAL_CFLAGS += -DWIFI_CFG80211_DRIVER_MODULE_NAME=\"$(WIFI_CFG80211_DRIVER_MODULE_NAME)\"
+-endif
+-
+-ifdef WIFI_DRIVER_CONF_FILE
+-LOCAL_CFLAGS += -DWIFI_DRIVER_CONF_FILE=\"$(WIFI_DRIVER_CONF_FILE)\"
+-endif
+-
+-ifdef WIFI_DRIVER_DEF_CONF_FILE
+-LOCAL_CFLAGS += -DWIFI_DRIVER_DEF_CONF_FILE=\"$(WIFI_DRIVER_DEF_CONF_FILE)\"
+-endif
+-
+-LOCAL_CFLAGS += -Wall -Wextra -Werror
+-
+-LOCAL_SRC_FILES := qsap_api.c \
+-                   qsap.c
+-
+-LOCAL_SHARED_LIBRARIES := libnetutils libutils libbinder libcutils libhardware_legacy libnl liblog
+-
+-LOCAL_HEADER_LIBRARIES := libcutils_headers
+-
+-include $(BUILD_SHARED_LIBRARY)
+ 
+ include $(CLEAR_VARS)
+ LOCAL_MODULE := libqsap_headers
+diff --git a/softap/sdk/Android.mk.bak b/softap/sdk/Android.mk.bak
+new file mode 100755
+index 0000000..58e0f8b
+--- /dev/null
++++ b/softap/sdk/Android.mk.bak
+@@ -0,0 +1,75 @@
++
++
++LOCAL_PATH := $(call my-dir)
++
++include $(CLEAR_VARS)
++
++LOCAL_C_INCLUDES := $(TOP)/hardware/libhardware_legacy/wifi $(TOP)/external/libnl/include $(TOP)/external/wpa_supplicant_8/wpa_supplicant/src/drivers
++
++LOCAL_MODULE:= libqsap_sdk
++
++LOCAL_MODULE_TAGS := optional
++
++LOCAL_VENDOR_MODULE := true
++
++LOCAL_CFLAGS += -DSDK_VERSION=\"0.0.1.0\"
++
++LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/qsap_api.h \
++                               $(LOCAL_PATH)/qsap.h
++
++ifdef WIFI_DRIVER_MODULE_PATH
++LOCAL_CFLAGS += -DWIFI_DRIVER_MODULE_PATH=\"$(WIFI_DRIVER_MODULE_PATH)\"
++endif
++
++ifdef WIFI_DRIVER_MODULE_ARG
++LOCAL_CFLAGS += -DWIFI_DRIVER_MODULE_ARG=\"$(WIFI_DRIVER_MODULE_ARG)\"
++endif
++
++ifdef WIFI_DRIVER_MODULE_NAME
++LOCAL_CFLAGS += -DWIFI_DRIVER_MODULE_NAME=\"$(WIFI_DRIVER_MODULE_NAME)\"
++endif
++
++ifdef WIFI_SDIO_IF_DRIVER_MODULE_PATH
++LOCAL_CFLAGS += -DWIFI_SDIO_IF_DRIVER_MODULE_PATH=\"$(WIFI_SDIO_IF_DRIVER_MODULE_PATH)\"
++endif
++
++ifdef WIFI_SDIO_IF_DRIVER_MODULE_NAME
++LOCAL_CFLAGS += -DWIFI_SDIO_IF_DRIVER_MODULE_NAME=\"$(WIFI_SDIO_IF_DRIVER_MODULE_NAME)\"
++endif
++
++ifdef WIFI_CFG80211_DRIVER_MODULE_PATH
++LOCAL_CFLAGS += -DWIFI_CFG80211_DRIVER_MODULE_PATH=\"$(WIFI_CFG80211_DRIVER_MODULE_PATH)\"
++endif
++
++ifdef WIFI_CFG80211_DRIVER_MODULE_ARG
++LOCAL_CFLAGS += -DWIFI_CFG80211_DRIVER_MODULE_ARG=\"$(WIFI_CFG80211_DRIVER_MODULE_ARG)\"
++endif
++
++ifdef WIFI_CFG80211_DRIVER_MODULE_NAME
++LOCAL_CFLAGS += -DWIFI_CFG80211_DRIVER_MODULE_NAME=\"$(WIFI_CFG80211_DRIVER_MODULE_NAME)\"
++endif
++
++ifdef WIFI_DRIVER_CONF_FILE
++LOCAL_CFLAGS += -DWIFI_DRIVER_CONF_FILE=\"$(WIFI_DRIVER_CONF_FILE)\"
++endif
++
++ifdef WIFI_DRIVER_DEF_CONF_FILE
++LOCAL_CFLAGS += -DWIFI_DRIVER_DEF_CONF_FILE=\"$(WIFI_DRIVER_DEF_CONF_FILE)\"
++endif
++
++LOCAL_CFLAGS += -Wall -Wextra -Werror
++
++LOCAL_SRC_FILES := qsap_api.c \
++                   qsap.c
++
++LOCAL_SHARED_LIBRARIES := libnetutils libutils libbinder libcutils libhardware_legacy libnl liblog
++
++LOCAL_HEADER_LIBRARIES := libcutils_headers
++
++include $(BUILD_SHARED_LIBRARY)
++
++include $(CLEAR_VARS)
++LOCAL_MODULE := libqsap_headers
++LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)
++LOCAL_VENDOR_MODULE := true
++include $(BUILD_HEADER_LIBRARY)
+-- 
+2.43.0
+

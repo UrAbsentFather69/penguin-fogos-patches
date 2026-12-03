@@ -1,0 +1,106 @@
+From f02951482bfbb5c05ebbeaf7620c6f206cdf030f Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:40 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+Change-Id: I779bced154f104375d8d59b714954780770511b7
+---
+ Android.bp                              |  3 +++
+ libgui/BufferItemConsumer.cpp           | 26 +++++++++++++++++++++++++
+ libgui/SurfaceComposerClient_system.cpp | 23 ++++++++++++++++++++++
+ 3 files changed, 52 insertions(+)
+ create mode 100644 libgui/BufferItemConsumer.cpp
+ create mode 100644 libgui/SurfaceComposerClient_system.cpp
+
+diff --git a/Android.bp b/Android.bp
+index 43746e4..6d8bd50 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -75,6 +75,7 @@ cc_defaults {
+     srcs: [
+         "libgui/GraphicBufferProducer.cpp",
+         "libgui/SurfaceComposerClient.cpp",
++        "libgui/BufferItemConsumer.cpp",
+     ],
+ }
+ 
+@@ -290,6 +291,7 @@ cc_library {
+ 
+ cc_library {
+     name: "libgui_vendor",
++    defaults: ["libgui_shim_defaults"],
+     shared_libs: ["libgui"],
+     vendor: true,
+ }
+@@ -304,6 +306,7 @@ cc_library {
+ 
+ cc_library {
+     name: "libgui_shim",
++    srcs: ["libgui/SurfaceComposerClient_system.cpp"],
+     defaults: ["libgui_shim_defaults"],
+     shared_libs: ["libgui"],
+     system_ext_specific: true,
+diff --git a/libgui/BufferItemConsumer.cpp b/libgui/BufferItemConsumer.cpp
+new file mode 100644
+index 0000000..342887f
+--- /dev/null
++++ b/libgui/BufferItemConsumer.cpp
+@@ -0,0 +1,26 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include <gui/BufferItemConsumer.h>
++#include <optional>
++
++using namespace android;
++
++extern "C" status_t
++_ZN7android18BufferItemConsumer13acquireBufferEPNS_10BufferItemElb(
++        BufferItemConsumer* thisptr,
++        BufferItem* item,
++        nsecs_t presentWhen,
++        bool waitForFence) {
++    return thisptr->acquireBuffer(item, presentWhen, waitForFence, std::nullopt);
++}
++
++extern "C" status_t
++_ZN7android18BufferItemConsumer13releaseBufferERKNS_10BufferItemERKNS_2spINS_5FenceEEE(
++        BufferItemConsumer* thisptr,
++        const BufferItem& item,
++        const sp<Fence>& releaseFence) {
++    return thisptr->releaseBuffer(item, releaseFence, std::nullopt);
++}
+diff --git a/libgui/SurfaceComposerClient_system.cpp b/libgui/SurfaceComposerClient_system.cpp
+new file mode 100644
+index 0000000..fad976e
+--- /dev/null
++++ b/libgui/SurfaceComposerClient_system.cpp
+@@ -0,0 +1,23 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include <gui/SurfaceComposerClient.h>
++
++using namespace android;
++
++#pragma clang diagnostic push
++#pragma clang diagnostic ignored "-Wreturn-type-c-linkage"
++extern "C" sp<IBinder>
++_ZN7android21SurfaceComposerClient20createVirtualDisplayERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEbbS9_f(
++        const std::string& displayName,
++        bool isSecure,
++        bool optimizeForPower,
++        const std::string& uniqueId,
++        float requestedRefreshRate) {
++    return SurfaceComposerClient::createVirtualDisplay(
++            displayName, isSecure, optimizeForPower, uniqueId,
++            gui::Uid::INVALID.val(), requestedRefreshRate);
++}
++#pragma clang diagnostic pop
+-- 
+2.43.0
+

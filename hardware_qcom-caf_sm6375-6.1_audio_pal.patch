@@ -1,0 +1,39 @@
+From 07ea4defaa96bb2b38f0120a65adff7e282cfd9b Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:40 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+---
+ Android.bp | 2 +-
+ Androidmk  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Android.bp b/Android.bp
+index 5600a75..3693246 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -115,7 +115,7 @@ cc_library_shared {
+     ],
+ 
+     header_libs: [
+-        "generated_kernel_headers",
++        "device_kernel_headers",
+         "libacdb_headers",
+         "libagm_headers",
+         "libarosal_headers",
+diff --git a/Androidmk b/Androidmk
+index 61ec8a5..2cd7089 100644
+--- a/Androidmk
++++ b/Androidmk
+@@ -47,7 +47,7 @@ ifneq ($(TARGET_KERNEL_VERSION), 4.4)
+ ifneq ($(TARGET_KERNEL_VERSION), 4.9)
+ ifneq ($(TARGET_KERNEL_VERSION), 5.4)
+ LOCAL_CFLAGS        += -DADSP_SLEEP_MONITOR
+-LOCAL_HEADER_LIBRARIES += generated_kernel_headers
++LOCAL_HEADER_LIBRARIES += device_kernel_headers
+ endif
+ endif
+ endif
+-- 
+2.43.0
+

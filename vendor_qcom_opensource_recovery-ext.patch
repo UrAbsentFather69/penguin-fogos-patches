@@ -1,0 +1,24 @@
+From 48a1e3583c63b355fd9dd8762f9aab30b4cf424c Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:40 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+---
+ oem-recovery/Android.bp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/oem-recovery/Android.bp b/oem-recovery/Android.bp
+index 3e0da19..2ff0324 100644
+--- a/oem-recovery/Android.bp
++++ b/oem-recovery/Android.bp
+@@ -43,6 +43,7 @@ cc_library {
+     cflags: [
+         "-Wall",
+         "-Wno-unused-parameter",
++        "-D_BSG_FRAMEWORK_KERNEL_HEADERS",
+     ],
+     sanitize: {
+         cfi: false,
+-- 
+2.43.0
+

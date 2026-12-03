@@ -1,0 +1,24 @@
+From 5f4f7c020eb3b2a43c143f2bdf6cf38a0b7e9245 Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:39 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+---
+ generic/vendor/blair/file_contexts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/generic/vendor/blair/file_contexts b/generic/vendor/blair/file_contexts
+index 7feecde..888e6fc 100644
+--- a/generic/vendor/blair/file_contexts
++++ b/generic/vendor/blair/file_contexts
+@@ -236,5 +236,5 @@
+ /sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-DSI-2/enabled u:object_r:vendor_sysfs_graphics:s0
+ /sys/devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-Virtual-1/enabled u:object_r:vendor_sysfs_graphics:s0
+ 
+-#poweropt-service
+-/(vendor|system/vendor)/bin/poweropt-service u:object_r:vendor_poweroptservice_exec:s0
++# #poweropt-service
++# /(vendor|system/vendor)/bin/poweropt-service u:object_r:vendor_poweroptservice_exec:s0
+-- 
+2.43.0
+

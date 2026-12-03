@@ -1,0 +1,25 @@
+From 470a66281548795b4892de3d05966ee2831ee335 Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:40 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+---
+ gpt-utils/Android.bp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/gpt-utils/Android.bp b/gpt-utils/Android.bp
+index 7a845a3..ed59b10 100644
+--- a/gpt-utils/Android.bp
++++ b/gpt-utils/Android.bp
+@@ -6,7 +6,7 @@
+ cc_library {
+     name: "libgptutils.qti",
+     export_include_dirs: ["."],
+-    header_libs: ["generated_kernel_headers"],
++    header_libs: ["device_kernel_headers"],
+     recovery_available: true,
+     shared_libs: [
+         "libcutils",
+-- 
+2.43.0
+

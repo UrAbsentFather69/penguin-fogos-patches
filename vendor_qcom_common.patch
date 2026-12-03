@@ -1,0 +1,194 @@
+From 016149fc6de1e3ebeff6faac9a331a1a89eccbbe Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:40 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+---
+ vendor/adreno/r/{Android.bp => Android.bp.bak}        | 0
+ vendor/adreno/s/{Android.bp => Android.bp.bak}        | 0
+ vendor/adreno/t/{Android.bp => Android.bp.bak}        | 0
+ vendor/adreno/u/{Android.bp => Android.bp.bak}        | 0
+ vendor/alarm/{Android.bp => Android.bp.bak}           | 0
+ vendor/charging/{Android.bp => Android.bp.bak}        | 0
+ vendor/display/4.14/{Android.bp => Android.bp.bak}    | 0
+ vendor/display/4.19/{Android.bp => Android.bp.bak}    | 0
+ vendor/display/4.9/{Android.bp => Android.bp.bak}     | 0
+ vendor/display/5.10/{Android.bp => Android.bp.bak}    | 0
+ vendor/display/5.15/{Android.bp => Android.bp.bak}    | 0
+ vendor/display/5.4/{Android.bp => Android.bp.bak}     | 0
+ vendor/display/{Android.bp => Android.bp.bak}         | 0
+ vendor/dsprpcd/{Android.bp => Android.bp.bak}         | 0
+ vendor/gps-legacy/{Android.bp => Android.bp.bak}      | 3 +--
+ vendor/keymaster/{Android.bp => Android.bp.bak}       | 0
+ vendor/media/5.10/{Android.bp => Android.bp.bak}      | 0
+ vendor/media/5.4/{Android.bp => Android.bp.bak}       | 0
+ vendor/media/legacy/{Android.bp => Android.bp.bak}    | 0
+ vendor/nfc/{Android.bp => Android.bp.bak}             | 0
+ vendor/nfc/nq/{Android.bp => Android.bp.bak}          | 0
+ vendor/perf/{Android.bp => Android.bp.bak}            | 4 ----
+ vendor/qseecomd-legacy/{Android.bp => Android.bp.bak} | 0
+ vendor/qseecomd/{Android.bp => Android.bp.bak}        | 0
+ vendor/wlan-legacy/{Android.bp => Android.bp.bak}     | 0
+ vendor/wlan/{Android.bp => Android.bp.bak}            | 0
+ 26 files changed, 1 insertion(+), 6 deletions(-)
+ rename vendor/adreno/r/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/adreno/s/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/adreno/t/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/adreno/u/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/alarm/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/charging/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/display/4.14/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/display/4.19/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/display/4.9/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/display/5.10/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/display/5.15/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/display/5.4/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/display/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/dsprpcd/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/gps-legacy/{Android.bp => Android.bp.bak} (99%)
+ rename vendor/keymaster/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/media/5.10/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/media/5.4/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/media/legacy/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/nfc/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/nfc/nq/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/perf/{Android.bp => Android.bp.bak} (99%)
+ rename vendor/qseecomd-legacy/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/qseecomd/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/wlan-legacy/{Android.bp => Android.bp.bak} (100%)
+ rename vendor/wlan/{Android.bp => Android.bp.bak} (100%)
+
+diff --git a/vendor/adreno/r/Android.bp b/vendor/adreno/r/Android.bp.bak
+similarity index 100%
+rename from vendor/adreno/r/Android.bp
+rename to vendor/adreno/r/Android.bp.bak
+diff --git a/vendor/adreno/s/Android.bp b/vendor/adreno/s/Android.bp.bak
+similarity index 100%
+rename from vendor/adreno/s/Android.bp
+rename to vendor/adreno/s/Android.bp.bak
+diff --git a/vendor/adreno/t/Android.bp b/vendor/adreno/t/Android.bp.bak
+similarity index 100%
+rename from vendor/adreno/t/Android.bp
+rename to vendor/adreno/t/Android.bp.bak
+diff --git a/vendor/adreno/u/Android.bp b/vendor/adreno/u/Android.bp.bak
+similarity index 100%
+rename from vendor/adreno/u/Android.bp
+rename to vendor/adreno/u/Android.bp.bak
+diff --git a/vendor/alarm/Android.bp b/vendor/alarm/Android.bp.bak
+similarity index 100%
+rename from vendor/alarm/Android.bp
+rename to vendor/alarm/Android.bp.bak
+diff --git a/vendor/charging/Android.bp b/vendor/charging/Android.bp.bak
+similarity index 100%
+rename from vendor/charging/Android.bp
+rename to vendor/charging/Android.bp.bak
+diff --git a/vendor/display/4.14/Android.bp b/vendor/display/4.14/Android.bp.bak
+similarity index 100%
+rename from vendor/display/4.14/Android.bp
+rename to vendor/display/4.14/Android.bp.bak
+diff --git a/vendor/display/4.19/Android.bp b/vendor/display/4.19/Android.bp.bak
+similarity index 100%
+rename from vendor/display/4.19/Android.bp
+rename to vendor/display/4.19/Android.bp.bak
+diff --git a/vendor/display/4.9/Android.bp b/vendor/display/4.9/Android.bp.bak
+similarity index 100%
+rename from vendor/display/4.9/Android.bp
+rename to vendor/display/4.9/Android.bp.bak
+diff --git a/vendor/display/5.10/Android.bp b/vendor/display/5.10/Android.bp.bak
+similarity index 100%
+rename from vendor/display/5.10/Android.bp
+rename to vendor/display/5.10/Android.bp.bak
+diff --git a/vendor/display/5.15/Android.bp b/vendor/display/5.15/Android.bp.bak
+similarity index 100%
+rename from vendor/display/5.15/Android.bp
+rename to vendor/display/5.15/Android.bp.bak
+diff --git a/vendor/display/5.4/Android.bp b/vendor/display/5.4/Android.bp.bak
+similarity index 100%
+rename from vendor/display/5.4/Android.bp
+rename to vendor/display/5.4/Android.bp.bak
+diff --git a/vendor/display/Android.bp b/vendor/display/Android.bp.bak
+similarity index 100%
+rename from vendor/display/Android.bp
+rename to vendor/display/Android.bp.bak
+diff --git a/vendor/dsprpcd/Android.bp b/vendor/dsprpcd/Android.bp.bak
+similarity index 100%
+rename from vendor/dsprpcd/Android.bp
+rename to vendor/dsprpcd/Android.bp.bak
+diff --git a/vendor/gps-legacy/Android.bp b/vendor/gps-legacy/Android.bp.bak
+similarity index 99%
+rename from vendor/gps-legacy/Android.bp
+rename to vendor/gps-legacy/Android.bp.bak
+index 39fc75e..c3d8de0 100644
+--- a/vendor/gps-legacy/Android.bp
++++ b/vendor/gps-legacy/Android.bp.bak
+@@ -4,8 +4,7 @@
+ 
+ soong_namespace {
+     imports: [
+-        "vendor/qcom/common/vendor/display/4.19",
+-        "vendor/qcom/common/vendor/display/5.4",
++        "vendor/motorola/sm6375-common",
+         "vendor/qcom/common/vendor/qseecomd-legacy",
+         "vendor/qcom/common/vendor/qseecomd",
+     ],
+diff --git a/vendor/keymaster/Android.bp b/vendor/keymaster/Android.bp.bak
+similarity index 100%
+rename from vendor/keymaster/Android.bp
+rename to vendor/keymaster/Android.bp.bak
+diff --git a/vendor/media/5.10/Android.bp b/vendor/media/5.10/Android.bp.bak
+similarity index 100%
+rename from vendor/media/5.10/Android.bp
+rename to vendor/media/5.10/Android.bp.bak
+diff --git a/vendor/media/5.4/Android.bp b/vendor/media/5.4/Android.bp.bak
+similarity index 100%
+rename from vendor/media/5.4/Android.bp
+rename to vendor/media/5.4/Android.bp.bak
+diff --git a/vendor/media/legacy/Android.bp b/vendor/media/legacy/Android.bp.bak
+similarity index 100%
+rename from vendor/media/legacy/Android.bp
+rename to vendor/media/legacy/Android.bp.bak
+diff --git a/vendor/nfc/Android.bp b/vendor/nfc/Android.bp.bak
+similarity index 100%
+rename from vendor/nfc/Android.bp
+rename to vendor/nfc/Android.bp.bak
+diff --git a/vendor/nfc/nq/Android.bp b/vendor/nfc/nq/Android.bp.bak
+similarity index 100%
+rename from vendor/nfc/nq/Android.bp
+rename to vendor/nfc/nq/Android.bp.bak
+diff --git a/vendor/perf/Android.bp b/vendor/perf/Android.bp.bak
+similarity index 99%
+rename from vendor/perf/Android.bp
+rename to vendor/perf/Android.bp.bak
+index 4938354..1403c2b 100644
+--- a/vendor/perf/Android.bp
++++ b/vendor/perf/Android.bp.bak
+@@ -4,10 +4,6 @@
+ 
+ soong_namespace {
+     imports: [
+-        "vendor/qcom/common/vendor/display/4.19",
+-        "vendor/qcom/common/vendor/display/5.10",
+-        "vendor/qcom/common/vendor/display/5.15",
+-        "vendor/qcom/common/vendor/display/5.4",
+     ],
+ }
+ 
+diff --git a/vendor/qseecomd-legacy/Android.bp b/vendor/qseecomd-legacy/Android.bp.bak
+similarity index 100%
+rename from vendor/qseecomd-legacy/Android.bp
+rename to vendor/qseecomd-legacy/Android.bp.bak
+diff --git a/vendor/qseecomd/Android.bp b/vendor/qseecomd/Android.bp.bak
+similarity index 100%
+rename from vendor/qseecomd/Android.bp
+rename to vendor/qseecomd/Android.bp.bak
+diff --git a/vendor/wlan-legacy/Android.bp b/vendor/wlan-legacy/Android.bp.bak
+similarity index 100%
+rename from vendor/wlan-legacy/Android.bp
+rename to vendor/wlan-legacy/Android.bp.bak
+diff --git a/vendor/wlan/Android.bp b/vendor/wlan/Android.bp.bak
+similarity index 100%
+rename from vendor/wlan/Android.bp
+rename to vendor/wlan/Android.bp.bak
+-- 
+2.43.0
+
