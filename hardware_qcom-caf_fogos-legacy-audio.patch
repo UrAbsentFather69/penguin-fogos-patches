@@ -1,0 +1,26 @@
+From f5e16f514872a5741db3d8fd2fa08ff1993362ad Mon Sep 17 00:00:00 2001
+From: UrAbsentFather69 <UrAbsentFather69@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 09:21:40 +0000
+Subject: [PATCH] fogos: PenguinOS 17 fix
+
+---
+ hal/audio_extn/Android.bp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/hal/audio_extn/Android.bp b/hal/audio_extn/Android.bp
+index 1f8b977..df3b77c 100644
+--- a/hal/audio_extn/Android.bp
++++ b/hal/audio_extn/Android.bp
+@@ -8,8 +8,8 @@ cc_defaults {
+     include_dirs: [
+         "external/tinyalsa/include",
+         "external/tinycompress/include",
+-        "hardware/qcom-caf/sm8350/audio/hal",
+-        "hardware/qcom-caf/sm8350/audio/hal/msm8974",
++        "hardware/qcom-caf/fogos-legacy-audio/hal",
++        "hardware/qcom-caf/fogos-legacy-audio/hal/msm8974",
+         "system/media/audio_route/include",
+         "system/media/audio_utils/include",
+     ],
+-- 
+2.43.0
